@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3b2417" />
+  <link rel="manifest" href="manifest.json" />
+  <title>COFFEE NOTE｜コーヒー図鑑</title>
+  <style>
+    :root{
+      --bg:#f6f1e8;--card:#fffdf9;--ink:#2a1a12;--muted:#75675f;--accent:#7c4a2d;
+      --accent2:#c98a55;--line:#e7d9ca;--shadow:0 12px 30px rgba(56,34,20,.10);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#f2eadf 0,#f8f5ef 40%,#f6f1e8 100%);color:var(--ink)}
+    button,input{font:inherit}.app{max-width:1100px;margin:auto;min-height:100vh;padding-bottom:90px}
+    header{padding:28px 20px 18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:#3b2417;color:white;display:grid;place-items:center;font-size:25px;box-shadow:var(--shadow)}
+    h1{font-size:25px;margin:0}.subtitle{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .hero{margin:0 20px 18px;padding:26px;border-radius:28px;background:linear-gradient(135deg,#3b2417,#795139);color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"☕";position:absolute;right:20px;bottom:-18px;font-size:105px;opacity:.12;transform:rotate(-12deg)}
+    .hero h2{margin:0 0 8px;font-size:28px;line-height:1.25}.hero p{margin:0;color:#f2dfcf;max-width:650px;line-height:1.8;font-size:14px}
+    .search-wrap{padding:0 20px 16px;position:sticky;top:0;z-index:5;background:linear-gradient(#f6f1e8 76%,transparent)}
+    .search{display:flex;gap:10px;background:white;border:1px solid var(--line);padding:10px 14px;border-radius:18px;box-shadow:0 8px 25px rgba(56,34,20,.08)}
+    .search input{border:0;outline:0;flex:1;background:transparent;color:var(--ink)}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:2px 20px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+    .tab{border:1px solid var(--line);background:#fffaf4;color:var(--ink);padding:9px 14px;border-radius:999px;white-space:nowrap;cursor:pointer}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .section{padding:0 20px 20px}.section-title{display:flex;justify-content:space-between;align-items:end;margin:4px 0 14px}.section-title h3{margin:0;font-size:20px}.count{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 7px 22px rgba(56,34,20,.06);cursor:pointer;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .icon{width:46px;height:46px;border-radius:14px;background:#f2e4d5;display:grid;place-items:center;font-size:24px;margin-bottom:14px}.tag{display:inline-block;background:#eee2d6;color:#684128;border-radius:999px;padding:4px 8px;font-size:11px;margin-bottom:8px}.card h4{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+    .empty{text-align:center;color:var(--muted);padding:48px 20px;display:none}
+    .modal{position:fixed;inset:0;background:rgba(25,15,10,.58);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:18px}.modal.open{display:flex}.sheet{width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--card);border-radius:28px 28px 20px 20px;padding:22px;animation:up .22s ease}.close{float:right;border:0;background:#efe5db;width:38px;height:38px;border-radius:50%;cursor:pointer}.sheet .big{font-size:42px}.sheet h2{margin:8px 0}.sheet h3{margin:22px 0 8px}.sheet p,.sheet li{line-height:1.85;color:#554940}.sheet ul{padding-left:20px}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.fact{background:#f5ede4;border-radius:14px;padding:12px}.fact b{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+    nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(620px,calc(100% - 28px));background:rgba(42,26,18,.95);backdrop-filter:blur(12px);border-radius:20px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);z-index:10;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+    nav button{border:0;background:transparent;color:#d9c7b7;padding:9px 4px;border-radius:14px;font-size:11px;cursor:pointer}nav button span{display:block;font-size:20px;margin-bottom:2px}nav button.active{background:#fff;color:#2a1a12}
+    @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding:22px}.hero h2{font-size:24px}.facts{grid-template-columns:1fr}.card{padding:16px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div class="brand"><div class="logo">☕</div><div><h1>COFFEE NOTE</h1><p class="subtitle">豆から一杯まで学べるコーヒー図鑑</p></div></div></header>
+  <section class="hero"><h2>コーヒーを知ると、<br>一杯がもっと面白くなる。</h2><p>品種、産地、歴史、焙煎、精製、選別、抽出。気になるテーマから自由に学べます。</p></section>
+  <div class="search-wrap"><div class="search">🔍<input id="search" placeholder="例：エチオピア、浅煎り、ウォッシュド" /></div></div>
+  <div class="tabs" id="tabs"></div>
+  <section class="section"><div class="section-title"><h3 id="heading">すべての記事</h3><span class="count" id="count"></span></div><div class="grid" id="grid"></div><div class="empty" id="empty">該当する記事が見つかりませんでした。</div></section>
+</div>
+
+<div class="modal" id="modal"><article class="sheet"><button class="close" onclick="closeModal()">✕</button><div id="detail"></div></article></div>
+<nav>
+  <button class="active" onclick="setCategory('すべて',this)"><span>🏠</span>ホーム</button>
+  <button onclick="setCategory('豆・産地',this)"><span>🫘</span>豆・産地</button>
+  <button onclick="setCategory('焙煎・精製',this)"><span>🔥</span>焙煎</button>
+  <button onclick="setCategory('抽出・知識',this)"><span>📚</span>学ぶ</button>
+</nav>
+<script>
+const articles=[
+{title:'アラビカ種とロブスタ種',cat:'豆・産地',icon:'🫘',summary:'コーヒーの代表的な2大品種と、それぞれの味・栽培特性。',facts:['アラビカ：約60〜70%','ロブスタ：苦味が強い','カフェイン量に差'],body:['アラビカ種は香りや酸味が豊かで、スペシャルティコーヒーの多くに使われます。高地栽培が中心で、病害虫や高温に弱い傾向があります。','ロブスタ種は強い苦味とコクが特徴で、インスタントコーヒーやエスプレッソのブレンドにも利用されます。暑さや病害虫に比較的強く、収量も多めです。'],points:['華やかさや複雑さを楽しむならアラビカ','力強い苦味やクレマを重視するならロブスタ','豆袋では品種表記も確認すると面白い']},
+{title:'エチオピア',cat:'豆・産地',icon:'🌍',summary:'コーヒー発祥の地とされ、華やかで個性的な香りが魅力。',facts:['代表産地：イルガチェフェ','花・柑橘の香り','在来品種が豊富'],body:['エチオピアはコーヒー発祥の地として知られ、地域ごとに非常に多様な在来品種が存在します。','ウォッシュドでは紅茶や柑橘のような透明感、ナチュラルではベリーやワインのような甘い香りが出やすい傾向があります。'],points:['浅煎りで香りを楽しみやすい','ナチュラルとウォッシュドの飲み比べがおすすめ','産地名や精製方法で印象が大きく変わる']},
+{title:'ブラジル',cat:'豆・産地',icon:'🇧🇷',summary:'世界有数の生産国。ナッツやチョコのような親しみやすい味。',facts:['世界最大級の生産量','ナチュラルが多い','ブレンドの土台にも'],body:['ブラジルのコーヒーは、ナッツ、チョコレート、キャラメルを思わせる風味が多く、酸味は比較的穏やかです。','単品でも飲みやすく、エスプレッソやブレンドのベースとしても広く使われています。'],points:['中煎り〜深煎りまで幅広く合う','毎日飲みやすいバランス型','ミルクとの相性も良い']},
+{title:'コーヒーの歴史',cat:'歴史・文化',icon:'📜',summary:'エチオピアから世界へ広がったコーヒー文化の流れ。',facts:['起源：エチオピア説','アラビア半島で普及','17世紀頃に欧州へ'],body:['コーヒーの起源には諸説ありますが、エチオピアで発見され、アラビア半島で飲料文化として発展したと考えられています。','その後ヨーロッパに広まり、コーヒーハウスは商人や文化人が集まる情報交換の場になりました。さらに植民地で栽培が拡大し、世界的な飲料へと成長しました。'],points:['コーヒーハウスは社交と議論の場だった','栽培地の拡大は世界史とも深く関係','日本では喫茶店文化として独自発展']},
+{title:'焙煎度の違い',cat:'焙煎・精製',icon:'🔥',summary:'浅煎りから深煎りまで、香り・酸味・苦味の変化を解説。',facts:['浅煎り：酸味と香り','中煎り：バランス','深煎り：苦味とコク'],body:['焙煎が浅いほど豆本来のフルーティーさや酸味が残りやすく、深くなるほど香ばしさ、苦味、コクが強くなります。','ただし味は焙煎度だけで決まらず、豆の品種、産地、精製、焙煎機、焙煎時間でも変化します。'],points:['浅煎りは高めの温度より少し低めで抽出すると整いやすい','深煎りは湯温を下げると苦味を抑えやすい','同じ豆の焙煎違いを比較すると理解しやすい']},
+{title:'焙煎の流れ',cat:'焙煎・精製',icon:'♨️',summary:'投入から冷却まで。豆が褐色に変わるプロセス。',facts:['乾燥工程','メイラード反応','1ハゼ・2ハゼ'],body:['焙煎では生豆を加熱し、水分を飛ばしながら香りや甘さを生み出します。序盤は乾燥、中盤はメイラード反応、後半はハゼと呼ばれる音を目安に進行します。','焙煎後は余熱による進行を止めるため、すばやく冷却します。'],points:['火力だけでなく排気や時間も重要','1ハゼ後の進め方で味の方向性が変わる','焙煎後は数日休ませると味が落ち着くことがある']},
+{title:'ウォッシュド精製',cat:'焙煎・精製',icon:'💧',summary:'果肉を除去して水洗する、透明感が出やすい精製方法。',facts:['クリーンな味','明るい酸味','発酵管理が重要'],body:['ウォッシュドは収穫したコーヒーチェリーの果肉を除去し、発酵槽などで粘液質を取り除いた後、水洗して乾燥させる方法です。','豆そのものの酸味や産地特性が明瞭になりやすく、クリーンな味わいが特徴です。'],points:['同じ産地でもナチュラルよりすっきりしやすい','水資源や排水管理が必要','発酵時間で風味が変わる']},
+{title:'ナチュラル精製',cat:'焙煎・精製',icon:'☀️',summary:'果実のまま乾燥させ、甘さや果実感を引き出す方法。',facts:['果実感が強い','甘い香り','乾燥管理が難しい'],body:['ナチュラルはコーヒーチェリーを果実のまま乾燥させ、乾燥後に果肉や殻を除去します。','ベリー、ワイン、発酵感のある個性的な香りが出やすい一方、乾燥ムラや過発酵を防ぐ丁寧な管理が必要です。'],points:['甘さやボディを感じやすい','風味の個性が強く出やすい','発酵由来の香りは好みが分かれる']},
+{title:'生豆の選別方法',cat:'選別・品質',icon:'🔎',summary:'欠点豆を取り除き、カップ品質を整える工程。',facts:['スクリーン選別','比重選別','ハンドピック'],body:['生豆は大きさ、重さ、色、形などで選別されます。機械によるスクリーン選別や比重選別、色彩選別に加え、人の目で欠点豆を除くハンドピックも行われます。','欠点豆には黒豆、未熟豆、虫食い豆、発酵豆などがあり、混入すると味や香りに悪影響を与える場合があります。'],points:['大きさが同じだと焙煎ムラを減らしやすい','重い豆ほど必ず高品質とは限らない','焙煎後にも欠点豆を確認する']},
+{title:'グレーディング',cat:'選別・品質',icon:'🏅',summary:'産地ごとに異なる豆の等級と評価基準。',facts:['国ごとに基準が違う','標高・欠点数など','味の評価とは別の場合も'],body:['コーヒー豆の等級は、標高、豆の大きさ、欠点豆の数、地域など、国ごとに異なる基準で決められます。','等級が高いことは一定の品質目安になりますが、最終的なおいしさはカッピング評価や焙煎、抽出でも変わります。'],points:['等級名だけで味を断定しない','カッピングスコアも合わせて見る','産地ごとの評価制度を知ると理解が深まる']},
+{title:'ハンドドリップの基本',cat:'抽出・知識',icon:'🫗',summary:'粉量、湯量、温度、時間を整えて味を再現する。',facts:['目安 1:15〜1:17','湯温 88〜94℃','蒸らし 30〜45秒'],body:['ハンドドリップは、粉量、湯量、挽き目、湯温、注ぎ方、抽出時間を調整して味を作ります。','まずはコーヒー15gに対して湯240g前後から始め、酸味が強ければ細かく・高温・長め、苦味が強ければ粗く・低温・短めを目安に調整します。'],points:['毎回スケールを使うと再現しやすい','蒸らしで粉全体を均一に湿らせる','一度に変える要素は1つだけ']},
+{title:'挽き目の違い',cat:'抽出・知識',icon:'⚙️',summary:'細挽き・中挽き・粗挽きで抽出スピードが変わる。',facts:['細いほど濃く出やすい','粗いほど軽くなりやすい','器具に合わせる'],body:['粉が細かいほどお湯との接触面積が増え、成分が速く溶け出します。粗いほど抽出はゆっくりです。','エスプレッソは細挽き、ペーパードリップは中挽き、フレンチプレスは粗挽きが一般的です。'],points:['渋い・苦いなら少し粗くする','薄い・酸っぱいなら少し細かくする','ミルの粒度の均一性も重要']},
+{title:'カッピング',cat:'抽出・知識',icon:'🥄',summary:'コーヒーの香りと味を共通条件で評価する方法。',facts:['香りを確認','スプーンですする','冷める変化も評価'],body:['カッピングは、豆の品質や風味特性を比較するための評価方法です。決められた粉量と湯量で抽出し、香り、酸味、甘さ、質感、後味などを確認します。','強くすすって口全体に液体を広げ、温度が下がる過程での変化も評価します。'],points:['複数の豆を同条件で比較できる','正解探しより感じた印象を言葉にする','冷めてから現れる甘さや欠点もある']},
+{title:'保存方法',cat:'抽出・知識',icon:'🫙',summary:'酸素・光・熱・湿気を避け、香りを長持ちさせる。',facts:['密閉容器','直射日光を避ける','必要量ずつ購入'],body:['焙煎豆は酸素、光、熱、湿気によって劣化します。密閉性の高い容器に入れ、温度変化の少ない冷暗所で保存するのが基本です。','長期保存では冷凍も有効ですが、出し入れを繰り返すと結露しやすいため、小分けにして使うのがおすすめです。'],points:['粉より豆のままの方が香りが保ちやすい','使用直前に挽く','冷蔵庫は匂い移りや結露に注意']}
+];
+const cats=['すべて','豆・産地','歴史・文化','焙煎・精製','選別・品質','抽出・知識'];
+let current='すべて';
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),search=document.getElementById('search');
+function init(){tabs.innerHTML=cats.map((c,i)=>`<button class="tab ${i===0?'active':''}" onclick="setCategory('${c}',this)">${c}</button>`).join('');render();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}
+function setCategory(c,el){current=c;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.textContent===c));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(el&&el.closest('nav'))el.classList.add('active');document.getElementById('heading').textContent=c==='すべて'?'すべての記事':c;render();window.scrollTo({top:250,behavior:'smooth'});}
+function render(){const q=search.value.trim().toLowerCase();const list=articles.filter(a=>(current==='すべて'||a.cat===current)&&([a.title,a.cat,a.summary,...a.facts,...a.body,...a.points].join(' ').toLowerCase().includes(q)));grid.innerHTML=list.map((a)=>`<article class="card" onclick="openArticle('${a.title.replaceAll("'","\\'")}')"><div class="icon">${a.icon}</div><span class="tag">${a.cat}</span><h4>${a.title}</h4><p>${a.summary}</p></article>`).join('');document.getElementById('count').textContent=`${list.length}件`;document.getElementById('empty').style.display=list.length?'none':'block';}
+function openArticle(title){const a=articles.find(x=>x.title===title);document.getElementById('detail').innerHTML=`<div class="big">${a.icon}</div><span class="tag">${a.cat}</span><h2>${a.title}</h2><p>${a.summary}</p><div class="facts">${a.facts.map((f,i)=>`<div class="fact"><b>POINT ${i+1}</b>${f}</div>`).join('')}</div><h3>詳しく見る</h3>${a.body.map(p=>`<p>${p}</p>`).join('')}<h3>覚えておきたいポイント</h3><ul>${a.points.map(p=>`<li>${p}</li>`).join('')}</ul>`;document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+search.addEventListener('input',render);document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});init();
+</script>
+</body></html>

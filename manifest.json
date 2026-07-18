@@ -1,0 +1,9 @@
+{
+  "name":"COFFEE NOTE｜コーヒー図鑑",
+  "short_name":"COFFEE NOTE",
+  "start_url":"./index.html",
+  "display":"standalone",
+  "background_color":"#f6f1e8",
+  "theme_color":"#3b2417",
+  "description":"豆、歴史、焙煎、精製、選別、抽出を学べるコーヒー図鑑アプリ"
+}
